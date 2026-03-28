@@ -1,0 +1,27 @@
+# Docker Compose 配置
+# 用于容器化部署 cc-nim 代理服务器
+
+services:
+  cc-nim-proxy:
+    build:
+      context: ./cc-nim
+      dockerfile: Dockerfile
+    container_name: cc-nim-proxy
+    ports:
+      - "8082:8082"
+    environment:
+      - NVIDIA_NIM_API_KEY=${NVIDIA_NIM_API_KEY}
+      - MODEL=${MODEL:-moonshotai/kimi-k2-thinking}
+      - NVIDIA_NIM_TEMPERATURE=${NVIDIA_NIM_TEMPERATURE:-1.0}
+      - NVIDIA_NIM_MAX_TOKENS=${NVIDIA_NIM_MAX_TOKENS:-81920}
+      - NVIDIA_NIM_RATE_LIMIT=${NVIDIA_NIM_RATE_LIMIT:-40}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8082/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+networks:
+  default:
+    name: cc-nim-network

@@ -1,0 +1,28 @@
+# Python
+__pycache__
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.env
+
+# Testing
+.pytest_cache
+.coverage
+
+# IDE
+.cursor
+.claude/
+.serena/
+.ruff_cache/
+
+# Logs
+*.log
+server.log
+
+# Cache
+llama_cache/
+
+# OS
+.DS_Store
+*.swp
